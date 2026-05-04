@@ -2,20 +2,26 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  serializedVersion: 6
+  serializedVersion: 8
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Mesh
   m_Shader: {fileID: 4800000, guid: 79a11fef9c9fd164ab0d03d0dc23e0f4, type: 3}
-  m_ShaderKeywords: ANIM_ON ROT_ON
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - ANIM_ON
+  - ROT_ON
+  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
+  m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -48,7 +54,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 8900000, guid: a743f766be3056e468c5bcd268331d4c, type: 3}
+        m_Texture: {fileID: 8900000, guid: 319d8ca448fa9904b9da5a62fbb87ed3, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
@@ -63,20 +69,21 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    m_Ints: []
     m_Floats:
     - _AnimOn: 1
     - _BumpScale: 1
-    - _Colorize: 0.695
+    - _Colorize: 0.6
     - _Culling: 0
     - _Cutoff: 0.5
-    - _D1Distort: 0.03
-    - _D1I: 1.209
-    - _D1Scale: 2
-    - _D1Speed: 5
+    - _D1Distort: 0.05
+    - _D1I: 1.1
+    - _D1Scale: 3
+    - _D1Speed: 0.8
     - _D2Distort: 0.05
-    - _D2I: 0.9
-    - _D2Scale: 5
-    - _D2Speed: 3
+    - _D2I: 0.92
+    - _D2Scale: 5.5
+    - _D2Speed: 0.5
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _GlossMapScale: 1
@@ -96,3 +103,5 @@ Material:
     - _Color: {r: 8, g: 8, b: 8, a: 3}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _Rotation: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
