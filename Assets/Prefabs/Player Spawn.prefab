@@ -45,8 +45,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   playerSpawn: {fileID: 3417276243287109946}
-  playerBody: {fileID: 7288293649132892193}
+  playerRigidbody: {fileID: 6465029305305301700}
   cameraObject: {fileID: 1998304343121752556}
+  moveStrength: 300
+  maxSpeed: 30
 --- !u!1 &966068398072435360
 GameObject:
   m_ObjectHideFlags: 0
@@ -551,7 +553,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 0
 --- !u!135 &2962515916690954685
@@ -608,7 +610,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: b22738235a245f1489d49241e9e3c837, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
