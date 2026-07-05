@@ -1,9 +1,9 @@
 using UnityEngine;
 
-public class StationController : MonoBehaviour {
-    [SerializeField] private Rigidbody rb;
+public class CentrifugeController : MonoBehaviour {
+    [SerializeField] private Vector3 spinDegPerSec;
+    public Rigidbody rb;
 
-    public Vector3 spinDegPerSec;
     private Quaternion deltaRotation;
 
     void Awake() {
@@ -21,7 +21,7 @@ public class StationController : MonoBehaviour {
         rb.MoveRotation(rb.rotation * deltaRotation);
     }
 
-    public Vector3 GetSpinRadPerSec() {
+    public Vector3 GetAngularVelocity() {
         return spinDegPerSec * Mathf.PI / 180;
     }
 

@@ -1,6 +1,5 @@
-using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Animations;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour {
@@ -9,88 +8,115 @@ public class PlayerController : MonoBehaviour {
     [SerializeField] private Transform cam;
     [SerializeField] private Transform camTarget;
     [SerializeField] private Rigidbody rb;
-    [SerializeField] private StationController stationController;
-    [SerializeField] private ParentConstraint spawnContraint;
-    private Rigidbody srb;
-    
+
+    // behavior values
+    [SerializeField] private float angularSpeedSoftcap; // DO NOT MAKE ZERO
+    [SerializeField] private float movementStrength = 2;
+    [SerializeField] private float jumpStrength;
+    [SerializeField] private float headRotationSpeed;
+
+    // input
     private InputAction spinAction;
     private InputAction brakeAction;
     private InputAction jumpAction;
     private Vector3 inputSpin;
-    private bool doJump = false;
+    
+    // player state info
+    private bool willJump = false;
     private bool braking = false;
     private bool airborne = true;
+    private Vector3 externalForces = Vector3.zero;
+    private Vector3 relativeLinearVel = Vector3.zero;
+    private Vector3 relativeAngularVel = Vector3.zero;
+    private Vector3 centrifugalAcceleration = Vector3.zero;
 
-    [SerializeField] private float AngularSpeedSoftcap; // does not take into account external forces
-    [SerializeField] private float accelerationStrength;
-    [SerializeField] private float decelerationStrength; // should be at least acceleration strength to enforce max speed
-    [SerializeField] private float jumpStrength;
-    [SerializeField] private float headRotationSpeed;
-
-    private Vector3 totalCollisionImpulse = Vector3.zero;
-    private Vector3 groundNormal = Vector3.zero;
-    private Vector3 relativeLinearVelocity;
-    private Vector3 relativeAngularVelocity;
+    // other stuff needed for fixed update
+    private Vector3 collisionImpulses;
+    private List<CentrifugeController> collidingCentrifuges = new List<CentrifugeController>();
+    private List<CentrifugeController> referenceCentrifuges = new List<CentrifugeController>();
 
     void Start() {
-        srb = stationController.GetRigidBody();
-        spawn.DetachChildren();
-        SpawnPlayer(true);
         spinAction = InputSystem.actions.FindAction("Spin");
         brakeAction = InputSystem.actions.FindAction("Brake");
         jumpAction = InputSystem.actions.FindAction("Jump");
+        spawn.DetachChildren();
+        SpawnPlayer();
     }
 
     void Update() {
         // rotate camera frame of reference to match percieved gravity
-        Vector3 apparentUp = Vector3.Scale(-rb.position, new Vector3(1, 1, 0)).normalized;
-        camTarget.rotation = UpOrientedLookRotation(Vector3.forward, apparentUp);
+        if (centrifugalAcceleration != Vector3.zero) {
+            camTarget.rotation = UpOrientedLookRotation(camTarget.forward, -centrifugalAcceleration);
+        }
 
-        // set head rotation relative to camera/ground
+        // set head input rotation relative to camera/ground
         if (airborne) {
-            // head rotation is relative to only camera
-            head.rotation = Quaternion.RotateTowards(head.rotation, UpOrientedLookRotation(cam.forward, apparentUp), headRotationSpeed * Time.deltaTime);
+            // head rotation is based only on camera rotation
+            head.rotation = Quaternion.RotateTowards(head.rotation, UpOrientedLookRotation(cam.forward, camTarget.up), headRotationSpeed * Time.deltaTime);
         } else {
-            // head rotation is relative to both camera and ground
-            head.rotation = Quaternion.RotateTowards(head.rotation, UpOrientedLookRotation(cam.forward, groundNormal), headRotationSpeed * Time.deltaTime);
+            // head rotation is based on camera rotation relative to the ground
+            head.rotation = Quaternion.RotateTowards(head.rotation, UpOrientedLookRotation(cam.forward, externalForces), headRotationSpeed * Time.deltaTime);
         }
 
         // take input
-        inputSpin = head.rotation * -spinAction.ReadValue<Vector3>();
+        inputSpin = head.rotation * spinAction.ReadValue<Vector3>();
         braking = brakeAction.IsPressed();
-        doJump = doJump | jumpAction.WasPressedThisFrame();
+        willJump = willJump | jumpAction.WasPressedThisFrame();
     }
 
     void FixedUpdate() {
-        // ground detection
-        groundNormal = totalCollisionImpulse.normalized;
-        airborne = groundNormal == Vector3.zero;
-        totalCollisionImpulse = Vector3.zero;
-        
-        relativeLinearVelocity = rb.linearVelocity - srb.GetPointVelocity(rb.position);
-        relativeAngularVelocity = rb.angularVelocity - srb.angularVelocity;
+        // consume collision info
+        externalForces = collisionImpulses;
+        if (collidingCentrifuges.Count > 0) {
+            referenceCentrifuges = new List<CentrifugeController>(collidingCentrifuges);
+        }
+        collidingCentrifuges.Clear();
+        collisionImpulses = Vector3.zero;
 
-        // movement physics
-        Vector3 stoppingSpin = -relativeAngularVelocity.normalized;
+        // centrifuge averages as reference frame
+        Vector3 centrifugeAngularVel = Vector3.zero;
+        Vector3 centrifugeLeverArm = Vector3.zero;
+        foreach (CentrifugeController cc in referenceCentrifuges) {
+            centrifugeAngularVel += cc.GetAngularVelocity();
+            centrifugeLeverArm += rb.position - cc.rb.position;
+        }
+        if (referenceCentrifuges.Count > 1) {
+            centrifugeAngularVel /= referenceCentrifuges.Count;
+            centrifugeLeverArm /= referenceCentrifuges.Count;
+        }
+
+        // motion relative to reference frame
+        airborne = externalForces == Vector3.zero;
+        Vector3 centrifugePointVelocity = Vector3.Cross(centrifugeAngularVel, centrifugeLeverArm);
+        centrifugalAcceleration = Vector3.Cross(centrifugePointVelocity, centrifugeAngularVel);
+        relativeLinearVel = rb.linearVelocity + externalForces - centrifugePointVelocity;
+        relativeAngularVel = rb.angularVelocity - centrifugeAngularVel;
+
+        // movement
+        Vector3 accelTorque = inputSpin * movementStrength;
+        Vector3 decelTorque = -relativeAngularVel;
+        if (decelTorque.magnitude > movementStrength) {
+            decelTorque = decelTorque.normalized * movementStrength;
+        } 
         Vector3 appliedTorque;
         if (braking) {
-            appliedTorque = stoppingSpin * decelerationStrength;
+            appliedTorque = decelTorque;
+        } else if (airborne) {
+            appliedTorque = accelTorque;
         } else {
-            Vector3 accelTorque = inputSpin * accelerationStrength;
-            Vector3 decelTorque = stoppingSpin * decelerationStrength;
-            float speedCapRatio = relativeAngularVelocity.magnitude / AngularSpeedSoftcap;
-            appliedTorque = Vector3.Slerp(accelTorque, decelTorque, speedCapRatio);
+            float controlLoss = relativeAngularVel.magnitude / angularSpeedSoftcap;
+            appliedTorque = Vector3.Lerp(accelTorque, decelTorque * inputSpin.magnitude, controlLoss);
         }
-        rb.AddTorque(appliedTorque * Time.fixedDeltaTime, ForceMode.Acceleration);
+        rb.AddTorque(appliedTorque, ForceMode.Force);
 
         // jump
-        if (doJump & !airborne) {
-            rb.AddForce(groundNormal * jumpStrength, ForceMode.Impulse);
-            doJump = false;
+        if (willJump & !airborne) {
+            rb.AddForce(externalForces.normalized * jumpStrength, ForceMode.Impulse);
+            willJump = false;
         }
     }
 
-    // returns a look rotation that preserves the up axis rather than the forward axis
+    // returns a look rotation that preserves the up axis rather than the forward axis if they aren't perpendicular
     private Quaternion UpOrientedLookRotation(Vector3 forward, Vector3 up) {
         Vector3 right = Vector3.Cross(up, forward);
         Vector3 adjustedForward = Vector3.Cross(right, up);
@@ -98,43 +124,50 @@ public class PlayerController : MonoBehaviour {
     }
     
     // track all active collisions
-    void OnCollisionEnter(Collision collision) => AddCollisionImpulse(collision);
-    void OnCollisionStay(Collision collision) => AddCollisionImpulse(collision);
+    void OnCollisionEnter(Collision collision) => GetCollisionInfo(collision);
+    void OnCollisionStay(Collision collision) => GetCollisionInfo(collision);
     
-    // adds provided collision to running total (total is cleared once used in FixedUpdate)
-    private void AddCollisionImpulse(Collision collision)
-    {
-        float impulseAlignment = Vector3.Dot(collision.impulse, this.transform.position - collision.GetContact(0).point);
+    // get relevant info from collision
+    private void GetCollisionInfo(Collision collision) {
+        // get average contact location
+        ContactPoint[] contactPoints = new ContactPoint[collision.contactCount];
+        collision.GetContacts(contactPoints);
+        Vector3 avgContactLocation = Vector3.zero;
+        foreach (ContactPoint cp in contactPoints) {
+            avgContactLocation += cp.point;
+        }
+        avgContactLocation /= collision.contactCount;
+
+        // add correctly aligned impulse to running total
+        float impulseAlignment = Vector3.Dot(collision.impulse, rb.position - avgContactLocation);
         if (impulseAlignment > 0) {
-            // impulse is pushing from object to player
-            totalCollisionImpulse += collision.impulse;
+            // impulse pushes player from object
+            collisionImpulses += collision.impulse;
         } else if (impulseAlignment < 0) { 
-            // impulse is pushing from player to object
-            totalCollisionImpulse -= collision.impulse;
+            // impulse pushes object from player
+            collisionImpulses -= collision.impulse;
+        }
+
+        // add centrifuge to list
+        CentrifugeController cc = collision.rigidbody.GetComponent<CentrifugeController>();
+        if (cc != null & !collidingCentrifuges.Contains(cc)) {
+            collidingCentrifuges.Add(cc);
         }
     }
 
-    public void SpawnPlayer(bool wait = false) {
-        if (wait) {
-            StartCoroutine(SpawnPlayerAfterWait());
-        } else {
-            rb.position = spawn.position;
-            rb.isKinematic = true;
-            spawnContraint.constraintActive = true;
-            StartCoroutine(ReleasePlayerAfterWait());
+    // move player to spawn and inherit spawn movement
+    public void SpawnPlayer() {
+        rb.position = spawn.position;
+        rb.rotation = spawn.rotation;
+        rb.AddForce(-rb.linearVelocity, ForceMode.VelocityChange);
+        rb.AddTorque(-rb.angularVelocity, ForceMode.VelocityChange);
+        CentrifugeController cc = spawn.GetComponentInParent<CentrifugeController>();
+        if (cc != null) {
+            collidingCentrifuges.Add(cc);
+            Vector3 spawnAngularVel = cc.GetAngularVelocity();
+            Vector3 spawnLeverArm = rb.position - cc.rb.position;
+            Vector3 pointVelocity = Vector3.Cross(spawnAngularVel, spawnLeverArm);
+            rb.AddForce(pointVelocity, ForceMode.VelocityChange);
         }
-    }
-
-    private IEnumerator SpawnPlayerAfterWait() {
-        yield return new WaitForFixedUpdate();
-        SpawnPlayer();
-    }
-
-    private IEnumerator ReleasePlayerAfterWait() {
-        yield return new WaitForFixedUpdate();
-        rb.isKinematic = false;
-        spawnContraint.constraintActive = false;
-        rb.AddForce(srb.GetPointVelocity(spawn.position), ForceMode.VelocityChange);
-        rb.AddTorque(srb.angularVelocity, ForceMode.VelocityChange);
     }
 }

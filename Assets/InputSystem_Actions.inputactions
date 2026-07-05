@@ -47,7 +47,7 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "up",
+                    "name": "Down",
                     "id": "10d60c6e-a410-4620-88e3-d6ba04decac6",
                     "path": "<Gamepad>/leftShoulder",
                     "interactions": "",
@@ -58,7 +58,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "down",
+                    "name": "Up",
                     "id": "d78e93a6-fe4d-4a16-b10b-02a976651e45",
                     "path": "<Gamepad>/rightShoulder",
                     "interactions": "",
@@ -69,7 +69,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "left",
+                    "name": "Right",
                     "id": "28079912-e316-46bf-9784-836c8925d8df",
                     "path": "<Gamepad>/leftStick/up",
                     "interactions": "",
@@ -80,7 +80,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "right",
+                    "name": "Left",
                     "id": "fba860b2-82f9-47db-bde7-bcce14aa23bd",
                     "path": "<Gamepad>/leftStick/down",
                     "interactions": "",
@@ -91,7 +91,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "forward",
+                    "name": "Backward",
                     "id": "02776972-e15d-49aa-b74c-3ee715082ef7",
                     "path": "<Gamepad>/leftStick/right",
                     "interactions": "",
@@ -102,7 +102,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "backward",
+                    "name": "Forward",
                     "id": "b8e5da00-0a0f-42ee-b948-5e8c0dd84351",
                     "path": "<Gamepad>/leftStick/left",
                     "interactions": "",
@@ -124,7 +124,7 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "up",
+                    "name": "Down",
                     "id": "9807e8e2-8021-432b-b51a-b31a2e206817",
                     "path": "<Keyboard>/q",
                     "interactions": "",
@@ -135,7 +135,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "down",
+                    "name": "Up",
                     "id": "c2891345-df85-4027-9acb-13ed9b519959",
                     "path": "<Keyboard>/e",
                     "interactions": "",
@@ -146,7 +146,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "left",
+                    "name": "Right",
                     "id": "a46903d3-65a1-4b18-a757-d4b48a59ef46",
                     "path": "<Keyboard>/w",
                     "interactions": "",
@@ -157,7 +157,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "right",
+                    "name": "Left",
                     "id": "0b3e660c-7520-4f75-904e-d801de60ed56",
                     "path": "<Keyboard>/s",
                     "interactions": "",
@@ -168,7 +168,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "forward",
+                    "name": "Backward",
                     "id": "d9410c78-de85-4c56-a916-049a7d41f0fa",
                     "path": "<Keyboard>/d",
                     "interactions": "",
@@ -179,7 +179,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "backward",
+                    "name": "Forward",
                     "id": "8e583d66-94ec-4497-b729-25055ff5649d",
                     "path": "<Keyboard>/a",
                     "interactions": "",
