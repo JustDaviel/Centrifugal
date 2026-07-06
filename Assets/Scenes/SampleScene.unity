@@ -2829,6 +2829,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6091500279878799815, guid: 6b4c951ea971fe341a44ebbf4b5ca748, type: 3}
+      propertyPath: movementStrength
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6091500279878799815, guid: 6b4c951ea971fe341a44ebbf4b5ca748, type: 3}
+      propertyPath: angularSpeedSoftcap
+      value: 50
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

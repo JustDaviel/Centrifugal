@@ -25,10 +25,10 @@ public class PlayerController : MonoBehaviour {
     private bool willJump = false;
     private bool braking = false;
     private bool airborne = true;
-    private Vector3 externalForces = Vector3.zero;
+    private Vector3 externalAcceleration = Vector3.zero;
     private Vector3 relativeLinearVel = Vector3.zero;
     private Vector3 relativeAngularVel = Vector3.zero;
-    private Vector3 centrifugalAcceleration = Vector3.zero;
+    private Vector3 apparentGravity = Vector3.zero;
 
     // other stuff needed for fixed update
     private Vector3 collisionImpulses;
@@ -45,17 +45,18 @@ public class PlayerController : MonoBehaviour {
 
     void Update() {
         // rotate camera frame of reference to match percieved gravity
-        if (centrifugalAcceleration != Vector3.zero) {
-            camTarget.rotation = UpOrientedLookRotation(camTarget.forward, -centrifugalAcceleration);
+        if (apparentGravity != Vector3.zero) {
+            camTarget.rotation = UpOrientedLookRotation(camTarget.forward, -apparentGravity);
         }
 
         // set head input rotation relative to camera/ground
+        Vector3 camForward = Vector3.ProjectOnPlane(cam.forward, camTarget.up);
         if (airborne) {
             // head rotation is based only on camera rotation
-            head.rotation = Quaternion.RotateTowards(head.rotation, UpOrientedLookRotation(cam.forward, camTarget.up), headRotationSpeed * Time.deltaTime);
+            head.rotation = Quaternion.RotateTowards(head.rotation, UpOrientedLookRotation(camForward, camTarget.up), headRotationSpeed * Time.deltaTime);
         } else {
             // head rotation is based on camera rotation relative to the ground
-            head.rotation = Quaternion.RotateTowards(head.rotation, UpOrientedLookRotation(cam.forward, externalForces), headRotationSpeed * Time.deltaTime);
+            head.rotation = Quaternion.RotateTowards(head.rotation, UpOrientedLookRotation(camForward, externalAcceleration), headRotationSpeed * Time.deltaTime);
         }
 
         // take input
@@ -66,7 +67,7 @@ public class PlayerController : MonoBehaviour {
 
     void FixedUpdate() {
         // consume collision info
-        externalForces = collisionImpulses;
+        externalAcceleration = collisionImpulses;
         if (collidingCentrifuges.Count > 0) {
             referenceCentrifuges = new List<CentrifugeController>(collidingCentrifuges);
         }
@@ -75,22 +76,31 @@ public class PlayerController : MonoBehaviour {
 
         // centrifuge averages as reference frame
         Vector3 centrifugeAngularVel = Vector3.zero;
-        Vector3 centrifugeLeverArm = Vector3.zero;
+        Vector3 centrifugePosition = Vector3.zero;
         foreach (CentrifugeController cc in referenceCentrifuges) {
             centrifugeAngularVel += cc.GetAngularVelocity();
-            centrifugeLeverArm += rb.position - cc.rb.position;
+            centrifugePosition += cc.rb.position;
         }
         if (referenceCentrifuges.Count > 1) {
             centrifugeAngularVel /= referenceCentrifuges.Count;
-            centrifugeLeverArm /= referenceCentrifuges.Count;
+            centrifugePosition /= referenceCentrifuges.Count;
         }
 
         // motion relative to reference frame
-        airborne = externalForces == Vector3.zero;
+        // apparent acceleration is the sum of pseudo forces associated with a spinning reference frame
+        // does not account for Euler acceleration (assumes centrifuge velocity is constant)
+        airborne = externalAcceleration == Vector3.zero;
+        Vector3 centrifugeLeverArm = Vector3.ProjectOnPlane(rb.position - centrifugePosition, centrifugeAngularVel);
         Vector3 centrifugePointVelocity = Vector3.Cross(centrifugeAngularVel, centrifugeLeverArm);
-        centrifugalAcceleration = Vector3.Cross(centrifugePointVelocity, centrifugeAngularVel);
-        relativeLinearVel = rb.linearVelocity + externalForces - centrifugePointVelocity;
+        relativeLinearVel = rb.linearVelocity + externalAcceleration - centrifugePointVelocity;
         relativeAngularVel = rb.angularVelocity - centrifugeAngularVel;
+        // Vector3 centrifugalAcceleration = Vector3.Cross(centrifugePointVelocity, centrifugeAngularVel);
+        // Vector3 coriolisAcceleration = -2 * Vector3.Cross(centrifugeAngularVel, relativeLinearVel);
+        // Vector3 apparentAcceleration = centrifugalAcceleration + coriolisAcceleration;
+        Vector3 apparentAcceleration = Vector3.Cross(centrifugePointVelocity + 2 * relativeLinearVel, centrifugeAngularVel);
+        apparentGravity = Vector3.Project(apparentAcceleration, centrifugeLeverArm);
+        Vector3 apparentDrift = apparentGravity - apparentAcceleration;
+        Debug.Log("Gravity: " + apparentGravity.magnitude + ", Drift: " + apparentDrift.magnitude);
 
         // movement
         Vector3 accelTorque = inputSpin * movementStrength;
@@ -111,7 +121,7 @@ public class PlayerController : MonoBehaviour {
 
         // jump
         if (willJump & !airborne) {
-            rb.AddForce(externalForces.normalized * jumpStrength, ForceMode.Impulse);
+            rb.AddForce(externalAcceleration.normalized * jumpStrength, ForceMode.Impulse);
             willJump = false;
         }
     }
