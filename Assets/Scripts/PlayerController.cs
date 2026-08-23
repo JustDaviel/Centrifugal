@@ -42,7 +42,7 @@ public class PlayerController : MonoBehaviour {
     private Vector3 apparentDrift;
     private Quaternion targetHeadRotation;
     
-    struct Motion {
+    public struct Motion {
         public Vector3 centerPosition;
         public Vector3 linearVelocity;
         public Vector3 angularVelocity;

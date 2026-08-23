@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3417276243287109946}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Player Spawn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48,7 +48,7 @@ GameObject:
   - component: {fileID: 4214449520649336948}
   - component: {fileID: 193708535660115301}
   - component: {fileID: 6234247919023710223}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: CinemachineBrain
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -211,7 +211,7 @@ GameObject:
   - component: {fileID: 2353364222262683778}
   - component: {fileID: 4314817747081907110}
   - component: {fileID: 9057823092237472787}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: FreeLook Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -322,7 +322,7 @@ MonoBehaviour:
   VerticalAxis:
     Value: 17.5
     Center: 17.5
-    Range: {x: -30, y: 65}
+    Range: {x: -20, y: 65}
     Wrap: 0
     Recentering:
       Enabled: 0
@@ -469,7 +469,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5205168938443336404}
   - component: {fileID: 944533086586188184}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Camera Target
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -521,7 +521,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3507716824791985589}
   - component: {fileID: 894905878330108210}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Player Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -616,11 +616,15 @@ MonoBehaviour:
   head: {fileID: 3507716824791985589}
   cam: {fileID: 5844308558953229781}
   camTarget: {fileID: 5205168938443336404}
-  rb: {fileID: 6465029305305301700}
-  angularSpeedSoftcap: 50
-  movementStrength: 2
+  body: {fileID: 6465029305305301700}
+  maxRollTorque: 5
+  minBrakeTorque: 5
   jumpStrength: 5
+  maxSpeed: 6.6
   headRotationSpeed: 180
+  roll: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  brake: {fileID: -4225411354313515435, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  jump: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!54 &6465029305305301700
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -641,13 +645,13 @@ Rigidbody:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
+  m_ImplicitCom: 0
+  m_ImplicitTensor: 0
   m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 0
-  m_CollisionDetection: 2
+  m_CollisionDetection: 0
 --- !u!135 &2962515916690954685
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -655,7 +659,7 @@ SphereCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9068684145160623835}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 541b36f1eace745429a7c7950e0f3ca8, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -737,6 +741,10 @@ PrefabInstance:
     - target: {fileID: 1650463087692150, guid: 581c072efc18c1f4da5c01a03286c0c2, type: 3}
       propertyPath: m_Name
       value: Bot
+      objectReference: {fileID: 0}
+    - target: {fileID: 1650463087692150, guid: 581c072efc18c1f4da5c01a03286c0c2, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 4867624584437994, guid: 581c072efc18c1f4da5c01a03286c0c2, type: 3}
       propertyPath: m_LocalScale.x
