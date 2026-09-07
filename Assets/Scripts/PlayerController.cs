@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor.Callbacks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal.Internal;
@@ -29,21 +30,20 @@ public class PlayerController : MonoBehaviour {
 
     // collision tracking
     private List<CentrifugeController> collidingCentrifuges = new List<CentrifugeController>();
-    private Vector3 relativeCollisionPosition = Vector3.zero;
     private Vector3 accumulatedCollisionImpulse = Vector3.zero;
     private bool colliding => accumulatedCollisionImpulse != Vector3.zero;
 
     // state
-    private Motion current = new Motion();
-    private Motion referenceFrame = new Motion();
-    private Motion relative = new Motion();
+    private MotionState current = new MotionState();
+    private MotionState referenceFrame = new MotionState();
+    private MotionState relative = new MotionState();
     private Vector3 gForce;
     private Vector3 apparentGravity;
     private Vector3 apparentDrift;
     private Quaternion targetHeadRotation;
     
-    public struct Motion {
-        public Vector3 centerPosition;
+    public struct MotionState {
+        public Vector3 position;
         public Vector3 linearVelocity;
         public Vector3 angularVelocity;
         public Vector3 linearAcceleration;
@@ -51,13 +51,17 @@ public class PlayerController : MonoBehaviour {
     }
 
     void Awake() {
-        spawn.DetachChildren();
     }
 
     void Start() {
+        spawn.DetachChildren();
+        RaycastHit hitInfo;
+        if (body.SweepTest(-spawn.up, out hitInfo) && hitInfo.rigidbody != null) {
+            spawn.parent = hitInfo.rigidbody.transform;
+            InheritSpawnVelocity();
+        }
         sqrMaxAngularSpeed = maxSpeed / body.GetComponent<SphereCollider>().radius;
         sqrMaxAngularSpeed *= sqrMaxAngularSpeed;
-        InheritSpawnVelocity();
     }
 
     void Update() {
@@ -76,7 +80,7 @@ public class PlayerController : MonoBehaviour {
         UpdateCurrentState();
         UpdateReferenceState();
         UpdateRelativeState();
-        Vector3 radialPosition = Vector3.ProjectOnPlane(relative.centerPosition, referenceFrame.angularVelocity);
+        Vector3 radialPosition = Vector3.ProjectOnPlane(relative.position, referenceFrame.angularVelocity);
         gForce = current.linearAcceleration / g;
         apparentGravity = Vector3.Project(relative.linearAcceleration, radialPosition) / g;
         apparentDrift = Vector3.ProjectOnPlane(relative.linearAcceleration, radialPosition) / g;
@@ -85,7 +89,6 @@ public class PlayerController : MonoBehaviour {
         }
         Move();
         accumulatedCollisionImpulse = Vector3.zero;
-        relativeCollisionPosition = Vector3.zero;
         collidingCentrifuges.Clear();
     }
 
@@ -99,7 +102,6 @@ public class PlayerController : MonoBehaviour {
             Vector3 rollInput = Vector3.ClampMagnitude(rollValue, controlRatio);
             rollTorque = Mathf.Max(1, 1 - 1 / gForce.sqrMagnitude) * maxRollTorque;
             moveTorque += rollInput * rollTorque;
-            Debug.Log(relative.linearVelocity.magnitude + ", " + controlRatio);
         }
         if (brakeValue > 0) {
             Vector3 brakeInput = Vector3.ClampMagnitude(-relative.angularVelocity, brakeValue);
@@ -140,10 +142,9 @@ public class PlayerController : MonoBehaviour {
 
     // accounts for unapplied forces
     private void UpdateCurrentState() {
-        Vector3 accumulatedCollisionTorque = Vector3.Cross(relativeCollisionPosition, accumulatedCollisionImpulse);
         Vector3 fixedDeltaLinearVelocity = (body.GetAccumulatedForce(Time.fixedDeltaTime) + accumulatedCollisionImpulse) / body.mass;
-        Vector3 fixedDeltaAngularVelocity = (body.GetAccumulatedTorque(Time.fixedDeltaTime) + accumulatedCollisionTorque) / body.mass;
-        current.centerPosition = body.position + body.centerOfMass;
+        Vector3 fixedDeltaAngularVelocity = body.GetAccumulatedTorque(Time.fixedDeltaTime) / body.mass;
+        current.position = body.position + body.centerOfMass;
         current.linearVelocity = body.linearVelocity + fixedDeltaLinearVelocity;
         current.angularVelocity = body.angularVelocity + fixedDeltaAngularVelocity;
         current.linearAcceleration = fixedDeltaLinearVelocity / Time.fixedDeltaTime;
@@ -153,13 +154,13 @@ public class PlayerController : MonoBehaviour {
     private void UpdateReferenceState() {
         if (collidingCentrifuges.Count == 1) {
             CentrifugeController centrifuge = collidingCentrifuges[0];
-            referenceFrame.centerPosition = centrifuge.centerPosition;
+            referenceFrame.position = centrifuge.position;
             referenceFrame.linearVelocity = centrifuge.linearVelocity;
             referenceFrame.angularVelocity = centrifuge.angularVelocity;
             referenceFrame.linearAcceleration = centrifuge.linearAcceleration;
             referenceFrame.angularAcceleration = centrifuge.angularAcceleration;
         } else {
-            referenceFrame.centerPosition += referenceFrame.linearVelocity;
+            referenceFrame.position += referenceFrame.linearVelocity;
             referenceFrame.linearVelocity += referenceFrame.linearAcceleration;
             referenceFrame.angularVelocity += referenceFrame.angularAcceleration;
         }
@@ -167,11 +168,11 @@ public class PlayerController : MonoBehaviour {
 
     // wikipedia.org/wiki/Coriolis_force#Formulation
     private void UpdateRelativeState() {
-        relative.centerPosition = current.centerPosition - referenceFrame.centerPosition;
-        Vector3 tangentialVelocity = Vector3.Cross(referenceFrame.angularVelocity, relative.centerPosition);
+        relative.position = current.position - referenceFrame.position;
+        Vector3 tangentialVelocity = Vector3.Cross(referenceFrame.angularVelocity, relative.position);
         relative.linearVelocity = current.linearVelocity - referenceFrame.linearVelocity - tangentialVelocity;
         relative.angularVelocity = current.angularVelocity - referenceFrame.angularVelocity;
-        Vector3 eulerAcceleration = -Vector3.Cross(referenceFrame.angularAcceleration, relative.centerPosition);
+        Vector3 eulerAcceleration = -Vector3.Cross(referenceFrame.angularAcceleration, relative.position);
         Vector3 coriolisAcceleration = -Vector3.Cross(referenceFrame.angularVelocity, relative.linearVelocity) * 2;
         Vector3 centrifugalAcceleration = -Vector3.Cross(referenceFrame.angularVelocity, tangentialVelocity);
         Vector3 apparentAcceleration = centrifugalAcceleration + coriolisAcceleration + eulerAcceleration;
@@ -191,16 +192,17 @@ public class PlayerController : MonoBehaviour {
         collision.GetContacts(contacts);
         foreach (ContactPoint contact in contacts) {
             Vector3 contactImpulse = contact.impulse;
-            Vector3 relativeContactPosition = contact.point - current.centerPosition;
+            Vector3 relativeContactPosition = contact.point - body.position;
             if (Vector3.Dot(contactImpulse, relativeContactPosition) > 0) {
                 contactImpulse *= -1;
             }
             accumulatedCollisionImpulse += contactImpulse;
-            relativeCollisionPosition += relativeContactPosition;
         }
         CentrifugeController collisionCentrifuge = collision.body.GetComponent<CentrifugeController>();
         if (collisionCentrifuge != null & !collidingCentrifuges.Contains(collisionCentrifuge)) {
             collidingCentrifuges.Add(collisionCentrifuge);
         }
     }
+
+
 }
