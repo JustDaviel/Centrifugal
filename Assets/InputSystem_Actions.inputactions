@@ -214,7 +214,7 @@
                 {
                     "name": "",
                     "id": "b8030eba-934a-477c-8660-f1dca9b4cd1e",
-                    "path": "<Keyboard>/shift",
+                    "path": "<Keyboard>/ctrl",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -225,7 +225,7 @@
                 {
                     "name": "",
                     "id": "d44d9662-b5b5-4e03-bf9d-f62d370bf6d7",
-                    "path": "<Gamepad>/leftStickPress",
+                    "path": "<Gamepad>/buttonEast",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",

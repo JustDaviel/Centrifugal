@@ -67,8 +67,10 @@ Transform:
   m_Children:
   - {fileID: 6705298778058350026}
   - {fileID: 4610946841959364343}
+  - {fileID: 2831611893948463383}
   - {fileID: 2858294504117246176}
   - {fileID: 8709134138007457483}
+  - {fileID: 8167547708818640982}
   - {fileID: 2709228230006821979}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -256,7 +258,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1500143395634491748, guid: 503ffb4a5c04f0241a0a97d58c514f5a, type: 3}
       propertyPath: m_Name
-      value: Bulkhead Open_2
+      value: Bulkhead_3
       objectReference: {fileID: 0}
     - target: {fileID: 2916704000077355623, guid: 503ffb4a5c04f0241a0a97d58c514f5a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -420,7 +422,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3592907860169100265, guid: ca280b16e3c7322409a3ccf2d4ebcdc7, type: 3}
       propertyPath: m_Name
-      value: Compartment Open_1
+      value: Compartment_2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -504,7 +506,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1500143395634491748, guid: 503ffb4a5c04f0241a0a97d58c514f5a, type: 3}
       propertyPath: m_Name
-      value: Bulkhead Open_1
+      value: Bulkhead_2
       objectReference: {fileID: 0}
     - target: {fileID: 2916704000077355623, guid: 503ffb4a5c04f0241a0a97d58c514f5a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -690,7 +692,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1500143395634491748, guid: 503ffb4a5c04f0241a0a97d58c514f5a, type: 3}
       propertyPath: m_Name
-      value: Bulkhead Open
+      value: Bulkhead_6
       objectReference: {fileID: 0}
     - target: {fileID: 2916704000077355623, guid: 503ffb4a5c04f0241a0a97d58c514f5a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -792,7 +794,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3592907860169100265, guid: ca280b16e3c7322409a3ccf2d4ebcdc7, type: 3}
       propertyPath: m_Name
-      value: Compartment Open
+      value: Compartment_8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -854,7 +856,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3592907860169100265, guid: 0bbc88561980d6543bbeeefe13c23473, type: 3}
       propertyPath: m_Name
-      value: Compartment Balcony
+      value: Compartment_1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -865,6 +867,68 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 3272032731443608070, guid: 0bbc88561980d6543bbeeefe13c23473, type: 3}
   m_PrefabInstance: {fileID: 1285982429047589649}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1382096861400907848
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3712641246338390061}
+    m_Modifications:
+    - target: {fileID: 3709807587822838383, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_Name
+      value: Room_Lights_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9914449
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.13052616
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 15
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+--- !u!4 &8167547708818640982 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+  m_PrefabInstance: {fileID: 1382096861400907848}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1480078545167447530
 PrefabInstance:
@@ -938,7 +1002,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1500143395634491748, guid: 8f6725298196d754a93df0b3645dec2c, type: 3}
       propertyPath: m_Name
-      value: Bulkhead Balcony
+      value: Bulkhead_1
       objectReference: {fileID: 0}
     - target: {fileID: 2916704000077355623, guid: 8f6725298196d754a93df0b3645dec2c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1062,7 +1126,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1500143395634491748, guid: 503ffb4a5c04f0241a0a97d58c514f5a, type: 3}
       propertyPath: m_Name
-      value: Bulkhead Open
+      value: Bulkhead_7
       objectReference: {fileID: 0}
     - target: {fileID: 2916704000077355623, guid: 503ffb4a5c04f0241a0a97d58c514f5a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1412,7 +1476,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3592907860169100265, guid: ca280b16e3c7322409a3ccf2d4ebcdc7, type: 3}
       propertyPath: m_Name
-      value: Compartment Open
+      value: Compartment_9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1536,7 +1600,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3592907860169100265, guid: ca280b16e3c7322409a3ccf2d4ebcdc7, type: 3}
       propertyPath: m_Name
-      value: Compartment Open
+      value: Compartment_1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1722,7 +1786,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3592907860169100265, guid: ca280b16e3c7322409a3ccf2d4ebcdc7, type: 3}
       propertyPath: m_Name
-      value: Compartment Open
+      value: Compartment_5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1784,7 +1848,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3592907860169100265, guid: e8f4dd78d3256884b9e8f82ccbca98c7, type: 3}
       propertyPath: m_Name
-      value: Compartment Elevator
+      value: Compartment_2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1908,7 +1972,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3592907860169100265, guid: ca280b16e3c7322409a3ccf2d4ebcdc7, type: 3}
       propertyPath: m_Name
-      value: Compartment Open
+      value: Compartment_4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1981,6 +2045,68 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 3272032731443608070, guid: 60bb459000d4e2840a9be58c6122ede0, type: 3}
   m_PrefabInstance: {fileID: 4778168588871683021}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4989192993850960137
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3712641246338390061}
+    m_Modifications:
+    - target: {fileID: 3709807587822838383, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_Name
+      value: Room_Lights_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+--- !u!4 &2831611893948463383 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7095074436370075678, guid: 3bc6a98eecd5a794d80a181b94840e71, type: 3}
+  m_PrefabInstance: {fileID: 4989192993850960137}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5409984490687892933
 PrefabInstance:
@@ -2094,7 +2220,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3592907860169100265, guid: ca280b16e3c7322409a3ccf2d4ebcdc7, type: 3}
       propertyPath: m_Name
-      value: Compartment Open
+      value: Compartment_7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2156,7 +2282,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3592907860169100265, guid: ca280b16e3c7322409a3ccf2d4ebcdc7, type: 3}
       propertyPath: m_Name
-      value: Compartment Open
+      value: Compartment_3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2612,7 +2738,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1500143395634491748, guid: 61ddd8297438edb418e2879998787e34, type: 3}
       propertyPath: m_Name
-      value: Bulkhead Walled Partial
+      value: Bulkhead_3
       objectReference: {fileID: 0}
     - target: {fileID: 2916704000077355623, guid: 61ddd8297438edb418e2879998787e34, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2674,7 +2800,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1500143395634491748, guid: 4e92b596d9b94944c8187cc9c2f6cc10, type: 3}
       propertyPath: m_Name
-      value: Bulkhead Walled
+      value: Bulkhead_2
       objectReference: {fileID: 0}
     - target: {fileID: 2916704000077355623, guid: 4e92b596d9b94944c8187cc9c2f6cc10, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2736,7 +2862,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1500143395634491748, guid: 503ffb4a5c04f0241a0a97d58c514f5a, type: 3}
       propertyPath: m_Name
-      value: Bulkhead Open
+      value: Bulkhead_8
       objectReference: {fileID: 0}
     - target: {fileID: 2916704000077355623, guid: 503ffb4a5c04f0241a0a97d58c514f5a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2798,7 +2924,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1500143395634491748, guid: 503ffb4a5c04f0241a0a97d58c514f5a, type: 3}
       propertyPath: m_Name
-      value: Bulkhead Open
+      value: Bulkhead_9
       objectReference: {fileID: 0}
     - target: {fileID: 2916704000077355623, guid: 503ffb4a5c04f0241a0a97d58c514f5a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2860,7 +2986,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1500143395634491748, guid: 503ffb4a5c04f0241a0a97d58c514f5a, type: 3}
       propertyPath: m_Name
-      value: Bulkhead Open
+      value: Bulkhead_5
       objectReference: {fileID: 0}
     - target: {fileID: 2916704000077355623, guid: 503ffb4a5c04f0241a0a97d58c514f5a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2922,7 +3048,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1500143395634491748, guid: 503ffb4a5c04f0241a0a97d58c514f5a, type: 3}
       propertyPath: m_Name
-      value: Bulkhead Open_3
+      value: Bulkhead_4
       objectReference: {fileID: 0}
     - target: {fileID: 2916704000077355623, guid: 503ffb4a5c04f0241a0a97d58c514f5a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3148,7 +3274,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3592907860169100265, guid: 60bb459000d4e2840a9be58c6122ede0, type: 3}
       propertyPath: m_Name
-      value: Compartment_1
+      value: Compartment_3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3458,7 +3584,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3592907860169100265, guid: ca280b16e3c7322409a3ccf2d4ebcdc7, type: 3}
       propertyPath: m_Name
-      value: Compartment Open
+      value: Compartment_6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3542,7 +3668,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1500143395634491748, guid: 9b2703246b8028a43b2487ac7bcb93a7, type: 3}
       propertyPath: m_Name
-      value: Bulkhead Room Walled
+      value: Bulkhead_1
       objectReference: {fileID: 0}
     - target: {fileID: 2916704000077355623, guid: 9b2703246b8028a43b2487ac7bcb93a7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3604,7 +3730,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1500143395634491748, guid: 9b2703246b8028a43b2487ac7bcb93a7, type: 3}
       propertyPath: m_Name
-      value: Bulkhead Room Walled_1
+      value: Bulkhead_10
       objectReference: {fileID: 0}
     - target: {fileID: 2916704000077355623, guid: 9b2703246b8028a43b2487ac7bcb93a7, type: 3}
       propertyPath: m_LocalPosition.x

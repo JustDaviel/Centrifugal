@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEditor.Callbacks;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal.Internal;
@@ -10,15 +11,23 @@ public class PlayerController : MonoBehaviour {
     [SerializeField] private Transform cam;
     [SerializeField] private Transform camTarget;
     [SerializeField] private Rigidbody body;
+    [SerializeField] private LineRenderer brakeTorqueLine;
+    [SerializeField] private LineRenderer rollTorqueLine;
+    [SerializeField] private LineRenderer appliedTorqueLine;
+    [SerializeField] private LineRenderer angularVelocityLine;
     private static float g = 9.80665f;
 
     // behavior
     [SerializeField] private float maxRollTorque;       // torque
     [SerializeField] private float minBrakeTorque;      // torque
     [SerializeField] private float jumpStrength;        // impulse
-    [SerializeField] private float maxSpeed;            // m/s
     [SerializeField] private float headRotationSpeed;   // deg/s
+    [SerializeField] private float maxSpeed;            // m/s
+    [SerializeField] private int coyoteTime;            // num fixed updates, min 1
+    private float maxAngularSpeed;                      // loosely enforced in Move(), derived from maxSpeed and body size
+    private float maxBrakeTorque;                       // amount of torque required to fully stop from maxAngularSpeed in 1 fixed update
     private float sqrMaxAngularSpeed;
+    private float sqrBodyRadius;
 
     // input
     [SerializeField] private InputActionReference roll;
@@ -31,16 +40,18 @@ public class PlayerController : MonoBehaviour {
     // collision tracking
     private List<CentrifugeController> collidingCentrifuges = new List<CentrifugeController>();
     private Vector3 accumulatedCollisionImpulse = Vector3.zero;
-    private bool colliding => accumulatedCollisionImpulse != Vector3.zero;
+    private Vector3 accumulatedContactNormal = Vector3.zero;
+    private bool grounded;
+    private Vector3 groundNormal;
 
     // state
-    private MotionState current = new MotionState();
+    private MotionState latest = new MotionState();
     private MotionState referenceFrame = new MotionState();
     private MotionState relative = new MotionState();
     private Vector3 gForce;
     private Vector3 apparentGravity;
     private Vector3 apparentDrift;
-    private Quaternion targetHeadRotation;
+    private int airTime = 1;
     
     public struct MotionState {
         public Vector3 position;
@@ -60,61 +71,89 @@ public class PlayerController : MonoBehaviour {
             spawn.parent = hitInfo.rigidbody.transform;
             InheritSpawnVelocity();
         }
-        sqrMaxAngularSpeed = maxSpeed / body.GetComponent<SphereCollider>().radius;
-        sqrMaxAngularSpeed *= sqrMaxAngularSpeed;
+        float bodyRadius = body.GetComponent<SphereCollider>().radius;
+        sqrBodyRadius = bodyRadius * bodyRadius;
+        maxAngularSpeed = maxSpeed / bodyRadius;
+        maxBrakeTorque = maxAngularSpeed * sqrBodyRadius * body.mass / Time.fixedDeltaTime; 
+        sqrMaxAngularSpeed = maxAngularSpeed * maxAngularSpeed;
     }
 
     void Update() {
-        if (colliding) {
-            targetHeadRotation = UpOrientedLookRotation(cam.forward, accumulatedCollisionImpulse);
+        Vector3 radialPosition = Vector3.ProjectOnPlane(body.position - referenceFrame.position, referenceFrame.angularVelocity);
+        if (radialPosition != Vector3.zero) {
+            camTarget.rotation = UpOrientedLookRotation(camTarget.forward, -radialPosition);
+        }
+        Quaternion targetHeadRotation;
+        if (grounded) {
+            targetHeadRotation = UpOrientedLookRotation(cam.forward, groundNormal);
         } else {
             targetHeadRotation = UpOrientedLookRotation(cam.forward, camTarget.up);
         }
         head.rotation = Quaternion.RotateTowards(head.rotation, targetHeadRotation, headRotationSpeed * Time.deltaTime);
-        rollValue = head.rotation * roll.action.ReadValue<Vector3>();
+        rollValue = roll.action.ReadValue<Vector3>();
         brakeValue = brake.action.ReadValue<float>();
         jumpQueued |= jump.action.WasPressedThisFrame();
     }
 
     void FixedUpdate() {
-        UpdateCurrentState();
+        UpdateLatestState();
         UpdateReferenceState();
         UpdateRelativeState();
+        if (accumulatedCollisionImpulse != Vector3.zero) {
+            grounded = true;
+            airTime = 1; // 1 not 0 to account for delay in collision detection
+        } else if (airTime <= coyoteTime) {
+            grounded = true;
+            airTime++;
+        } else {
+            grounded = false;
+        }
+        groundNormal = accumulatedContactNormal;
         Vector3 radialPosition = Vector3.ProjectOnPlane(relative.position, referenceFrame.angularVelocity);
-        gForce = current.linearAcceleration / g;
         apparentGravity = Vector3.Project(relative.linearAcceleration, radialPosition) / g;
         apparentDrift = Vector3.ProjectOnPlane(relative.linearAcceleration, radialPosition) / g;
-        if (radialPosition != Vector3.zero) {
-            camTarget.rotation = UpOrientedLookRotation(camTarget.forward, -radialPosition);
-        }
+        gForce = latest.linearAcceleration / g;
         Move();
         accumulatedCollisionImpulse = Vector3.zero;
+        accumulatedContactNormal = Vector3.zero;
         collidingCentrifuges.Clear();
     }
 
     private void Move() {
-        Vector3 moveTorque = Vector3.zero;
-        float rollTorque = 0;
-        float brakeTorque = 0;
+        float potentialRollTorque = maxRollTorque;
+        if (gForce.sqrMagnitude > 1) {
+            potentialRollTorque = maxRollTorque / gForce.sqrMagnitude;
+        }
+        Vector3 rollTorque = Vector3.zero;
         if (rollValue.sqrMagnitude > 0) {
-            float speedRatio = relative.angularVelocity.sqrMagnitude / sqrMaxAngularSpeed;
-            float controlRatio = Mathf.Max(0, 1 - speedRatio);
-            Vector3 rollInput = Vector3.ClampMagnitude(rollValue, controlRatio);
-            rollTorque = Mathf.Max(1, 1 - 1 / gForce.sqrMagnitude) * maxRollTorque;
-            moveTorque += rollInput * rollTorque;
+            float logarithmicSpeedRatio = relative.angularVelocity.sqrMagnitude / sqrMaxAngularSpeed;
+            float directionalCoefficient = .5f * (1 + Vector3.Dot(relative.angularVelocity.normalized, head.rotation * rollValue));
+            float controlRatio = 1 - (directionalCoefficient * logarithmicSpeedRatio);
+            if (controlRatio > 0) {
+                rollTorque = head.rotation * Vector3.ClampMagnitude(rollValue, controlRatio) * potentialRollTorque;
+            }
         }
+        float potentialBrakeTorque = minBrakeTorque;
+        if (gForce.sqrMagnitude > 1) {
+            potentialBrakeTorque = Mathf.Min(minBrakeTorque * gForce.sqrMagnitude, maxBrakeTorque);
+        }
+        Vector3 brakeTorque = Vector3.zero;
         if (brakeValue > 0) {
-            Vector3 brakeInput = Vector3.ClampMagnitude(-relative.angularVelocity, brakeValue);
-            brakeTorque = Mathf.Min(1, gForce.sqrMagnitude) * minBrakeTorque;
-            moveTorque += brakeInput * brakeTorque;
+            relative.angularAcceleration += rollTorque / body.mass;
+            Vector3 fixedDeltaRelativeAngularVelocity = relative.angularAcceleration * Time.fixedDeltaTime;
+            relative.angularVelocity += fixedDeltaRelativeAngularVelocity;
+            brakeTorque = Vector3.ClampMagnitude(-relative.angularVelocity, brakeValue) * potentialBrakeTorque;
         }
-        moveTorque = Vector3.ClampMagnitude(moveTorque, Mathf.Max(rollTorque, brakeTorque));
-        body.AddTorque(moveTorque, ForceMode.Force);
-        if (jumpQueued & colliding) {
-            body.AddForce(accumulatedCollisionImpulse.normalized * jumpStrength, ForceMode.Impulse);
+        float potentialAppliedTorque = Mathf.Max(potentialBrakeTorque, potentialRollTorque);
+        Vector3 appliedTorque = Vector3.ClampMagnitude(brakeTorque + rollTorque, potentialAppliedTorque);
+        body.AddTorque(appliedTorque, ForceMode.Force);
+
+        if (jumpQueued & grounded) {
+            body.AddForce(head.up * jumpStrength, ForceMode.Impulse);
             jumpQueued = false;
         }
-        
+
+        UpdateMovementVisuals(brakeTorque, rollTorque, appliedTorque);
     }
 
     public void Respawn() {
@@ -131,24 +170,23 @@ public class PlayerController : MonoBehaviour {
         CentrifugeController spawnCentrifuge = spawn.GetComponentInParent<CentrifugeController>();
         if (spawnCentrifuge != null) {
             collidingCentrifuges.Add(spawnCentrifuge);
-            UpdateCurrentState();
+            UpdateLatestState();
             UpdateReferenceState();
             UpdateRelativeState();
             body.AddForce(-relative.linearVelocity, ForceMode.VelocityChange);
             body.AddTorque(-relative.angularVelocity, ForceMode.VelocityChange);
-        } else {
         }
     }
 
     // accounts for unapplied forces
-    private void UpdateCurrentState() {
+    private void UpdateLatestState() {
         Vector3 fixedDeltaLinearVelocity = (body.GetAccumulatedForce(Time.fixedDeltaTime) + accumulatedCollisionImpulse) / body.mass;
         Vector3 fixedDeltaAngularVelocity = body.GetAccumulatedTorque(Time.fixedDeltaTime) / body.mass;
-        current.position = body.position + body.centerOfMass;
-        current.linearVelocity = body.linearVelocity + fixedDeltaLinearVelocity;
-        current.angularVelocity = body.angularVelocity + fixedDeltaAngularVelocity;
-        current.linearAcceleration = fixedDeltaLinearVelocity / Time.fixedDeltaTime;
-        current.angularAcceleration = fixedDeltaAngularVelocity / Time.fixedDeltaTime;
+        latest.position = body.position;
+        latest.linearVelocity = body.linearVelocity + fixedDeltaLinearVelocity;
+        latest.angularVelocity = body.angularVelocity + fixedDeltaAngularVelocity;
+        latest.linearAcceleration = fixedDeltaLinearVelocity / Time.fixedDeltaTime;
+        latest.angularAcceleration = fixedDeltaAngularVelocity / Time.fixedDeltaTime;
     }
 
     private void UpdateReferenceState() {
@@ -167,17 +205,18 @@ public class PlayerController : MonoBehaviour {
     }
 
     // wikipedia.org/wiki/Coriolis_force#Formulation
+    // go donate to wikipedia <3
     private void UpdateRelativeState() {
-        relative.position = current.position - referenceFrame.position;
+        relative.position = latest.position - referenceFrame.position;
         Vector3 tangentialVelocity = Vector3.Cross(referenceFrame.angularVelocity, relative.position);
-        relative.linearVelocity = current.linearVelocity - referenceFrame.linearVelocity - tangentialVelocity;
-        relative.angularVelocity = current.angularVelocity - referenceFrame.angularVelocity;
+        relative.linearVelocity = latest.linearVelocity - referenceFrame.linearVelocity - tangentialVelocity;
+        relative.angularVelocity = latest.angularVelocity - referenceFrame.angularVelocity;
         Vector3 eulerAcceleration = -Vector3.Cross(referenceFrame.angularAcceleration, relative.position);
         Vector3 coriolisAcceleration = -Vector3.Cross(referenceFrame.angularVelocity, relative.linearVelocity) * 2;
         Vector3 centrifugalAcceleration = -Vector3.Cross(referenceFrame.angularVelocity, tangentialVelocity);
         Vector3 apparentAcceleration = centrifugalAcceleration + coriolisAcceleration + eulerAcceleration;
-        relative.linearAcceleration = current.linearAcceleration - referenceFrame.linearAcceleration - apparentAcceleration;
-        relative.angularAcceleration = current.angularAcceleration - referenceFrame.angularAcceleration;
+        relative.linearAcceleration = latest.linearAcceleration - referenceFrame.linearAcceleration - apparentAcceleration;
+        relative.angularAcceleration = latest.angularAcceleration - referenceFrame.angularAcceleration;
     }
 
     private Quaternion UpOrientedLookRotation(Vector3 forward, Vector3 up) {
@@ -192,11 +231,18 @@ public class PlayerController : MonoBehaviour {
         collision.GetContacts(contacts);
         foreach (ContactPoint contact in contacts) {
             Vector3 contactImpulse = contact.impulse;
-            Vector3 relativeContactPosition = contact.point - body.position;
+            Vector3 relativeContactPosition = contact.point - latest.position;
             if (Vector3.Dot(contactImpulse, relativeContactPosition) > 0) {
                 contactImpulse *= -1;
             }
             accumulatedCollisionImpulse += contactImpulse;
+            if (relativeContactPosition.sqrMagnitude > sqrBodyRadius) {
+                float separationRatio = contact.separation / Physics.defaultContactOffset;
+                float contactAccuracy = Mathf.Clamp(1 - separationRatio, 0, 1);
+                float contactScalar = contactAccuracy * contactAccuracy;
+                relativeContactPosition *= contactScalar;
+            }
+            accumulatedContactNormal -= relativeContactPosition;
         }
         CentrifugeController collisionCentrifuge = collision.body.GetComponent<CentrifugeController>();
         if (collisionCentrifuge != null & !collidingCentrifuges.Contains(collisionCentrifuge)) {
@@ -204,5 +250,29 @@ public class PlayerController : MonoBehaviour {
         }
     }
 
+    private void UpdateMovementVisuals(Vector3 brakeTorque, Vector3 rollTorque, Vector3 appliedTorque) {
+        brakeTorque = Quaternion.Inverse(brakeTorqueLine.transform.rotation) * brakeTorque / maxAngularSpeed;
+        rollTorque = Quaternion.Inverse(rollTorqueLine.transform.rotation) * rollTorque / maxAngularSpeed;
+        appliedTorque = Quaternion.Inverse(appliedTorqueLine.transform.rotation) * appliedTorque / maxAngularSpeed;
+        Vector3 angularVelocity = Quaternion.Inverse(angularVelocityLine.transform.rotation) * relative.angularVelocity / maxAngularSpeed;
+        Vector3 combinedLoss = appliedTorque - (brakeTorque + rollTorque);
+        Vector3 rollLoss = Vector3.Project(combinedLoss/2, rollTorque);
+        Vector3 brakeLoss = Vector3.Project(combinedLoss/2, brakeTorque);
 
+        Debug.Log(rollLoss+brakeLoss == combinedLoss);
+
+        brakeTorqueLine.SetPosition(0, brakeLoss);
+        brakeTorqueLine.SetPosition(1, brakeTorque + brakeLoss);
+        rollTorqueLine.SetPosition(0, rollLoss);
+        rollTorqueLine.SetPosition(1, rollTorque + rollLoss);
+        if (combinedLoss.sqrMagnitude > 0) {
+            appliedTorqueLine.SetPosition(0, combinedLoss);
+            appliedTorqueLine.SetPosition(1, appliedTorque);
+        } else {
+            appliedTorqueLine.SetPosition(0, body.position);
+            appliedTorqueLine.SetPosition(1, body.position);
+        }
+        angularVelocityLine.SetPosition(0, Vector3.zero);
+        angularVelocityLine.SetPosition(1, angularVelocity);
+    }
 }
