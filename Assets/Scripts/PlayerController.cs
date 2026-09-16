@@ -20,7 +20,7 @@ public class PlayerController : MonoBehaviour {
     // behavior
     [SerializeField] private float maxRollTorque;       // torque
     [SerializeField] private float minBrakeTorque;      // torque
-    [SerializeField] private float jumpStrength;        // impulse
+    [SerializeField] private float jumpForce;           // force
     [SerializeField] private float headRotationSpeed;   // deg/s
     [SerializeField] private float maxSpeed;            // m/s
     [SerializeField] private int coyoteTime;            // num fixed updates, min 1
@@ -274,5 +274,38 @@ public class PlayerController : MonoBehaviour {
         }
         angularVelocityLine.SetPosition(0, Vector3.zero);
         angularVelocityLine.SetPosition(1, angularVelocity);
+    }
+
+    private void SetSpringConstants() {
+        float x_max = float.NaN; // todo, spring length field
+        float F_max = g + jumpForce;
+        float m = body.mass;
+        float k = F_max / x_max;
+        float w = Mathf.Sqrt(k/m);
+        // todo, stiffness/frequency fields
+    }
+
+    private void ApplySpringForces(Vector3 force, Vector3 velocity, Vector3 position, float deltaTime) {
+        float k = float.NaN; // todo, stiffness field
+        float w = float.NaN; // todo, frequency field
+        float dt = deltaTime;
+        Vector3 F = force;
+        Vector3 v_0 = velocity;
+        Vector3 x_0 = position;
+        Vector3 x_eq = F / k;
+        float dtheta = w * dt;
+        float retentionFactor = Mathf.Cos(dtheta);
+        float lossFactor = 1 - retentionFactor;
+        float growthFactor = Mathf.Sin(dtheta);
+
+        Vector3 dx_eq = lossFactor * (x_eq - x_0);
+        Vector3 dx_p = growthFactor * v_0 / w;
+        Vector3 dx = dx_eq + dx_p;
+        Vector3 x_t = x_0 + dx;
+
+        Vector3 v_eq = growthFactor * w * (x_eq - x_0);
+        Vector3 v_p = retentionFactor * v_0;
+        Vector3 v_t = v_eq + v_p;
+        // todo, position/velocity fields
     }
 }
