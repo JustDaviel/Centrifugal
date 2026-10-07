@@ -32,7 +32,7 @@ Transform:
   - {fileID: 5844308558953229781}
   - {fileID: 836796366642535608}
   - {fileID: 5205168938443336404}
-  - {fileID: 2528509399864953264}
+  - {fileID: 7288293649132892193}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1381170899581365935
@@ -510,38 +510,6 @@ PositionConstraint:
   m_Sources:
   - sourceTransform: {fileID: 7288293649132892193}
     weight: 1
---- !u!1 &4309437701420297528
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2528509399864953264}
-  m_Layer: 9
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2528509399864953264
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4309437701420297528}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 7288293649132892193}
-  m_Father: {fileID: 3417276243287109946}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7710288739971920917
 GameObject:
   m_ObjectHideFlags: 0
@@ -609,7 +577,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3507716824791985589}
-  m_Father: {fileID: 2528509399864953264}
+  m_Father: {fileID: 3417276243287109946}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6091500279878799815
 MonoBehaviour:
@@ -634,10 +602,9 @@ MonoBehaviour:
   angularVelocityLine: {fileID: 0}
   maxRollTorque: 6
   minBrakeTorque: 6
-  jumpStrength: 6
+  jumpForce: 0
   headRotationSpeed: 180
   maxSpeed: 6.6
-  coyoteTime: 3
   roll: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   brake: {fileID: -4225411354313515435, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   jump: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
