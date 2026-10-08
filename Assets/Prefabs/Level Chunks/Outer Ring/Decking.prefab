@@ -236,7 +236,7 @@ GameObject:
   - component: {fileID: 1344229994287197464}
   - component: {fileID: 3577884941678172830}
   - component: {fileID: 5088201090513580616}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Main
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -345,7 +345,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1177860385699001071}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Decking
   m_TagString: Untagged
   m_Icon: {fileID: 0}

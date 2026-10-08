@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2425514267394044211, guid: d1d5236eb73554041bcc1a2747860ffd, type: 3}
       propertyPath: m_Name
-      value: Left Inner Wall Variant
+      value: Outer Wall Inverted
       objectReference: {fileID: 0}
     - target: {fileID: 3567170259716093425, guid: d1d5236eb73554041bcc1a2747860ffd, type: 3}
       propertyPath: m_LocalScale.y

@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2916704000077355623}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Bulkhead Room
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -61,13 +61,13 @@ GameObject:
   - component: {fileID: 7078877195459868121}
   - component: {fileID: 8273182951963414280}
   - component: {fileID: 5648764798730192079}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Upper_Panel_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1154086275658708659
 Transform:
   m_ObjectHideFlags: 0
@@ -173,13 +173,13 @@ GameObject:
   - component: {fileID: 5467749410973894983}
   - component: {fileID: 6002189787335220016}
   - component: {fileID: 5007803866086738828}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Mid_Panel_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4644430829774889684
 Transform:
   m_ObjectHideFlags: 0
@@ -285,13 +285,13 @@ GameObject:
   - component: {fileID: 6141727034763884577}
   - component: {fileID: 6280643392178644376}
   - component: {fileID: 353376441156407309}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Upper_Panel_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &143575010489422821
 Transform:
   m_ObjectHideFlags: 0
@@ -397,13 +397,13 @@ GameObject:
   - component: {fileID: 6848221498407781342}
   - component: {fileID: 5802372786148868135}
   - component: {fileID: 1548584097270630538}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Mid_Panel_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1378959714139803590
 Transform:
   m_ObjectHideFlags: 0
@@ -509,13 +509,13 @@ GameObject:
   - component: {fileID: 6607521142109812319}
   - component: {fileID: 3337382943772997255}
   - component: {fileID: 2701794738181643585}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Mid_Panel_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7671799241400114156
 Transform:
   m_ObjectHideFlags: 0
@@ -621,13 +621,13 @@ GameObject:
   - component: {fileID: 155684495927872279}
   - component: {fileID: 7969444928730967697}
   - component: {fileID: 1782878153159161736}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Mid_Panel_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2202992626578314527
 Transform:
   m_ObjectHideFlags: 0
@@ -733,13 +733,13 @@ GameObject:
   - component: {fileID: 4990218716734004766}
   - component: {fileID: 6344646150908928944}
   - component: {fileID: 5868510879671699667}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Lower_Panel_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2265768131390966095
 Transform:
   m_ObjectHideFlags: 0
@@ -845,13 +845,13 @@ GameObject:
   - component: {fileID: 6510210936447068539}
   - component: {fileID: 504656496166984749}
   - component: {fileID: 5636103448987586357}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Lower_Panel_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3540437456912881259
 Transform:
   m_ObjectHideFlags: 0
@@ -957,13 +957,13 @@ GameObject:
   - component: {fileID: 8540785565295754466}
   - component: {fileID: 7388748683367129111}
   - component: {fileID: 9170947115747231593}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Upper_Panel_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8087764407194465999
 Transform:
   m_ObjectHideFlags: 0
@@ -1069,13 +1069,13 @@ GameObject:
   - component: {fileID: 2875105180649039269}
   - component: {fileID: 8628355980901527293}
   - component: {fileID: 2437922653849121198}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Lower_Panel_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &627946447915771934
 Transform:
   m_ObjectHideFlags: 0
@@ -1181,13 +1181,13 @@ GameObject:
   - component: {fileID: 2214341472910146510}
   - component: {fileID: 1380555548804238727}
   - component: {fileID: 5658336356649310202}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Mid_Panel_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5473583938279354232
 Transform:
   m_ObjectHideFlags: 0
@@ -1293,13 +1293,13 @@ GameObject:
   - component: {fileID: 7060438505665294284}
   - component: {fileID: 1790914390821418332}
   - component: {fileID: 7239256901693331334}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Lower_Panel_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6377120412722218061
 Transform:
   m_ObjectHideFlags: 0
@@ -1405,13 +1405,13 @@ GameObject:
   - component: {fileID: 7853669134516971235}
   - component: {fileID: 1031760564889482908}
   - component: {fileID: 7580222185014905425}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Upper_Panel_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4926109767359248819
 Transform:
   m_ObjectHideFlags: 0
@@ -1517,13 +1517,13 @@ GameObject:
   - component: {fileID: 2667323374926215961}
   - component: {fileID: 941690111312747491}
   - component: {fileID: 4154649666924865923}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Upper_Panel_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4661035174746425029
 Transform:
   m_ObjectHideFlags: 0
@@ -1629,13 +1629,13 @@ GameObject:
   - component: {fileID: 7984049966905744132}
   - component: {fileID: 8785199892771687206}
   - component: {fileID: 3415524054311380244}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Lower_Panel_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7195376940595228445
 Transform:
   m_ObjectHideFlags: 0

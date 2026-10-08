@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1846323649505880789}
   - component: {fileID: 4704542820088092853}
   - component: {fileID: 551368203296402838}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Lower Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -121,7 +121,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8790557047227286657}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Inner Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -160,7 +160,7 @@ GameObject:
   - component: {fileID: 3792589951275391364}
   - component: {fileID: 8036876059294570676}
   - component: {fileID: 472688102182800598}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Lower Beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -272,7 +272,7 @@ GameObject:
   - component: {fileID: 2093949979810227513}
   - component: {fileID: 6947934763141652991}
   - component: {fileID: 1399967603453411303}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Upper Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -384,7 +384,7 @@ GameObject:
   - component: {fileID: 8029338349668329139}
   - component: {fileID: 7350240669995485398}
   - component: {fileID: 5995135632002478357}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Main Beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -496,7 +496,7 @@ GameObject:
   - component: {fileID: 1040250732933725067}
   - component: {fileID: 4687203887159718141}
   - component: {fileID: 8014766985761096250}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Upper Beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}

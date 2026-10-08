@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3245200824665862168}
   - component: {fileID: 8057745650696872800}
   - component: {fileID: 2879385071253882401}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Left Endcap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,7 +124,7 @@ GameObject:
   - component: {fileID: 3056203485573625359}
   - component: {fileID: 8097794119982061842}
   - component: {fileID: 5029714953458100450}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Right Rail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -236,7 +236,7 @@ GameObject:
   - component: {fileID: 4886840372060932622}
   - component: {fileID: 690253512373267010}
   - component: {fileID: 6826350873963285136}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ramp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -345,7 +345,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1665158578305934917}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Elevator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -380,7 +380,7 @@ GameObject:
   - component: {fileID: 6709246245012174894}
   - component: {fileID: 4492743022025106467}
   - component: {fileID: 3131578818991047824}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -489,7 +489,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6177779347506338428}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -530,7 +530,7 @@ GameObject:
   - component: {fileID: 7820468280477120728}
   - component: {fileID: 4833949834375369006}
   - component: {fileID: 524481905148901131}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Right Endcap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -642,7 +642,7 @@ GameObject:
   - component: {fileID: 5106440790924501903}
   - component: {fileID: 5061329760477093348}
   - component: {fileID: 5470152054028612198}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Back Rail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -754,7 +754,7 @@ GameObject:
   - component: {fileID: 2393234287521364262}
   - component: {fileID: 3059900500803034647}
   - component: {fileID: 904138845755267587}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Left Rail
   m_TagString: Untagged
   m_Icon: {fileID: 0}

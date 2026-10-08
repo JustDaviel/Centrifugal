@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3085925063512718723}
   - component: {fileID: 6088267332907095509}
   - component: {fileID: 4236304010661606492}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Lower Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -162,7 +162,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2425514267394044211, guid: d1d5236eb73554041bcc1a2747860ffd, type: 3}
       propertyPath: m_Name
-      value: Left Wall Variant
+      value: Outer Wall Door
       objectReference: {fileID: 0}
     - target: {fileID: 9149245070088235623, guid: d1d5236eb73554041bcc1a2747860ffd, type: 3}
       propertyPath: m_LocalScale.y

@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8925060731004123440}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Elevator Doors
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47,7 +47,7 @@ GameObject:
   - component: {fileID: 4038578281739157901}
   - component: {fileID: 3337644240724059584}
   - component: {fileID: 4457631907364989253}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Left Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -159,7 +159,7 @@ GameObject:
   - component: {fileID: 6246493131371863630}
   - component: {fileID: 2108405885960001105}
   - component: {fileID: 6059862843213571525}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Right Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -271,7 +271,7 @@ GameObject:
   - component: {fileID: 2526151394274538721}
   - component: {fileID: 7238293914071781466}
   - component: {fileID: 3372214115507362715}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Upper Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -383,7 +383,7 @@ GameObject:
   - component: {fileID: 9160403473269207421}
   - component: {fileID: 9114560047421262639}
   - component: {fileID: 832423457869756524}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Lower Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}

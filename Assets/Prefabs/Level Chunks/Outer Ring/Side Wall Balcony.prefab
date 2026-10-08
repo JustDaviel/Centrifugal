@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8675367873855067388, guid: fe818c31ff6159c4cb233ff6fa2ba54e, type: 3}
       propertyPath: m_Name
-      value: Side Wall Balcony 1
+      value: Side Wall Balcony
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
