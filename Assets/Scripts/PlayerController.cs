@@ -5,14 +5,10 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour {
     [SerializeField] private Transform spawn;
     [SerializeField] private Transform head;
+    [SerializeField] private Transform mapModel;
     [SerializeField] private Transform cam;
     [SerializeField] private Transform camTarget;
     [SerializeField] private Rigidbody body;
-    [SerializeField] private LineRenderer brakeTorqueLine;
-    [SerializeField] private LineRenderer rollTorqueLine;
-    [SerializeField] private LineRenderer appliedTorqueLine;
-    [SerializeField] private LineRenderer angularVelocityLine;
-    [SerializeField] private ScriptableObject HUD;
     private static float g = 9.80665f;
 
     // behavior
@@ -38,10 +34,9 @@ public class PlayerController : MonoBehaviour {
     [SerializeField] private InputActionReference roll;
     [SerializeField] private InputActionReference jump;
     [SerializeField] private InputActionReference crouch;
-    [SerializeField] private InputActionReference rewind;
     private Vector3 rollInputValue = Vector3.zero;
-    private float remainingCrouchTime = 0;
-    private float remainingJumpTime = 0;
+    private float crouchTimer = 0;
+    private float jumpTimer = 0;
     private float springInputValue = 0;
 
     // collision tracking
@@ -52,10 +47,9 @@ public class PlayerController : MonoBehaviour {
     private Vector3 collisionNormal = Vector3.zero;
 
     // state
-    private bool respawning = false;
     public bool airborne => collisionNormal == Vector3.zero;
-    public bool crouching => remainingCrouchTime > 0;
-    public bool jumping => remainingJumpTime > 0;
+    public bool crouching => crouchTimer > 0;
+    public bool jumping => jumpTimer > 0;
     public float signedCompression => Vector3.Dot(springPosition, head.up) / springLength;
     private MotionState latest = new MotionState();
     private MotionState referenceFrame = new MotionState();
@@ -107,6 +101,7 @@ public class PlayerController : MonoBehaviour {
         if (radialPosition != Vector3.zero) {
             camTarget.rotation = UpOrientedLookRotation(camTarget.forward, -radialPosition);
         }
+        mapModel.rotation = Quaternion.LookRotation(radialPosition, cam.forward);
         Quaternion targetHeadRotation;
         if (airborne) {
             targetHeadRotation = UpOrientedLookRotation(cam.forward, camTarget.up);
@@ -122,21 +117,16 @@ public class PlayerController : MonoBehaviour {
     }
 
     void FixedUpdate() {
-        if (respawning) {
-            Respawn();
-            respawning = false;
-        } else {
-            collisionForce = accumulatedCollisionImpulses / Time.deltaTime;
-            collisionNormal = -accumulatedContactPositions.normalized;
-            ApplyForceFromSpring();
-            UpdateLatestState();
-            UpdateReferenceState();
-            UpdateRelativeState();
-            ApplyMovement();
-            accumulatedCollisionImpulses = Vector3.zero;
-            accumulatedContactPositions = Vector3.zero;
-            collidingCentrifuges.Clear();
-        }
+        collisionForce = accumulatedCollisionImpulses / Time.deltaTime;
+        collisionNormal = -accumulatedContactPositions.normalized;
+        ApplyForceFromSpring();
+        UpdateLatestState();
+        UpdateReferenceState();
+        UpdateRelativeState();
+        ApplyMovement();
+        accumulatedCollisionImpulses = Vector3.zero;
+        accumulatedContactPositions = Vector3.zero;
+        collidingCentrifuges.Clear();
     }
 
     private Quaternion UpOrientedLookRotation(Vector3 forward, Vector3 up) {
@@ -145,22 +135,21 @@ public class PlayerController : MonoBehaviour {
     }
 
     private void UpdateInputValues() {
-        respawning = respawning || rewind.action.IsPressed();
         rollInputValue = roll.action.ReadValue<Vector3>();
         float crouchInputValue = crouch.action.ReadValue<float>();
         float jumpInputValue = jump.action.ReadValue<float>();
         if (crouchInputValue > 0) {
-            remainingCrouchTime = Mathf.Min(remainingCrouchTime + Time.deltaTime, crouchTime);
-            remainingJumpTime = 0;
+            crouchTimer = Mathf.Min(crouchTimer + Time.deltaTime, crouchTime);
+            jumpTimer = 0;
         } else if (jumpInputValue > 0) {
-            remainingCrouchTime = 0;
-            remainingJumpTime = 0;
+            crouchTimer = 0;
+            jumpTimer = 0;
         } else if (jump.action.WasReleasedThisFrame()) {
-            remainingJumpTime = jumpTime;
+            jumpTimer = jumpTime;
         } else if (crouching) {
-            remainingCrouchTime = Mathf.Max(remainingCrouchTime - Time.deltaTime, 0);
+            crouchTimer = Mathf.Max(crouchTimer - Time.deltaTime, 0);
         } else if (jumping) {
-            remainingJumpTime = Mathf.Max(remainingJumpTime - Time.deltaTime, 0);
+            jumpTimer = Mathf.Max(jumpTimer - Time.deltaTime, 0);
         }
         if (crouching) {
             springInputValue = -crouchInputValue;
@@ -234,7 +223,6 @@ public class PlayerController : MonoBehaviour {
         Vector3 resistanceTorque = Vector3.ClampMagnitude(-relative.angularVelocity, brakePressureRatio) * brakeTorque;
         Vector3 appliedTorque = Vector3.ClampMagnitude(motorTorque + resistanceTorque, Mathf.Max(rollTorque, brakeTorque));
         body.AddTorque(appliedTorque, ForceMode.Force);
-        UpdateMovementVisuals(resistanceTorque, motorTorque, appliedTorque);
     }
 
     public void Respawn() {
@@ -242,7 +230,7 @@ public class PlayerController : MonoBehaviour {
         body.position = spawn.position;
         fixedSpringPosition = springPosition = Vector3.zero;
         fixedSpringVelocity = springVelocity = Vector3.zero;
-        remainingJumpTime = remainingCrouchTime = 0;
+        jumpTimer = crouchTimer = 0;
         accumulatedCollisionImpulses = Vector3.zero;
         accumulatedContactPositions = Vector3.zero;
         collidingCentrifuges.Clear();
@@ -334,29 +322,5 @@ public class PlayerController : MonoBehaviour {
                 collidingCentrifuges.Add(collisionCentrifuge);
             }
         }
-    }
-
-    // currently for debugging, may later be repurposed for HUD info
-    private void UpdateMovementVisuals(Vector3 brakeTorque, Vector3 rollTorque, Vector3 appliedTorque) {
-        brakeTorque = Quaternion.Inverse(brakeTorqueLine.transform.rotation) * brakeTorque / maxAngularSpeed;
-        rollTorque = Quaternion.Inverse(rollTorqueLine.transform.rotation) * rollTorque / maxAngularSpeed;
-        appliedTorque = Quaternion.Inverse(appliedTorqueLine.transform.rotation) * appliedTorque / maxAngularSpeed;
-        Vector3 angularVelocity = Quaternion.Inverse(angularVelocityLine.transform.rotation) * relative.angularVelocity / maxAngularSpeed;
-        Vector3 combinedLoss = appliedTorque - (brakeTorque + rollTorque);
-        Vector3 rollLoss = Vector3.Project(combinedLoss/2, rollTorque);
-        Vector3 brakeLoss = Vector3.Project(combinedLoss/2, brakeTorque);
-        brakeTorqueLine.SetPosition(0, brakeLoss);
-        brakeTorqueLine.SetPosition(1, brakeTorque + brakeLoss);
-        rollTorqueLine.SetPosition(0, rollLoss);
-        rollTorqueLine.SetPosition(1, rollTorque + rollLoss);
-        if (combinedLoss.sqrMagnitude > 0) {
-            appliedTorqueLine.SetPosition(0, combinedLoss);
-            appliedTorqueLine.SetPosition(1, appliedTorque);
-        } else {
-            appliedTorqueLine.SetPosition(0, body.position);
-            appliedTorqueLine.SetPosition(1, body.position);
-        }
-        angularVelocityLine.SetPosition(0, Vector3.zero);
-        angularVelocityLine.SetPosition(1, angularVelocity);
     }
 }

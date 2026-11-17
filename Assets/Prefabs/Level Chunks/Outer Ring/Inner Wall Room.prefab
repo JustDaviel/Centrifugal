@@ -692,6 +692,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Inner Wall Room
       objectReference: {fileID: 0}
+    - target: {fileID: 4388071317472849376, guid: 0ea0174bbaeaf91459db9eedf6e08fa2, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 26
+      objectReference: {fileID: 0}
     - target: {fileID: 8790557047227286657, guid: 0ea0174bbaeaf91459db9eedf6e08fa2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

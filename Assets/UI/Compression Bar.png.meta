@@ -97,67 +97,155 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Outer Frame
+      name: Outer_Frame
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 12
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 10, y: 10, z: 10, w: 10}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d32066b138efc2b4bb7f542438b29dc7
+      internalID: -1821188650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Outer_Fill
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 0
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 3, y: 3, z: 3, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c97cd6195dfb3be4f9e8bd3a28cda974
+      internalID: 876588080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Inner_Frame
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 16
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 2, y: 2, z: 2, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f0c720ddec3927498421d4c73971fe6
+      internalID: -1871282607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Center_Fill
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 0
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 3, y: 3, z: 3, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 472b7b8813376714da46ce8265a23154
+      internalID: -84414310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Inner_Fill
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 50
-        height: 64
+        width: 12
+        height: 12
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 18, y: 18, z: 18, w: 18}
+      border: {x: 5, y: 5, z: 5, w: 5}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 31046a230f46bf841b61e3e13bb6570b
-      internalID: 423715153
+      spriteID: 90eb3ddda166052438b919aecd9103bb
+      internalID: 983150716
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Inner Frame
+      name: Center_Frame
       rect:
         serializedVersion: 2
-        x: 18
-        y: 16
-        width: 14
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 2, z: 0, w: 2}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dacec0353614a3144b67070d74923170
-      internalID: 865452505
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Fill
-      rect:
-        serializedVersion: 2
-        x: 50
+        x: 28
         y: 0
-        width: 14
-        height: 64
+        width: 4
+        height: 4
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 6, y: 6, z: 6, w: 6}
+      border: {x: 2, y: 2, z: 2, w: 2}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 57cb610e67feb204a9a8638fe281fe98
-      internalID: 445112035
+      spriteID: bf8da1d22564c0340a76bc2ae63cd822
+      internalID: 892160635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Transparent_Background
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 2, y: 2, z: 2, w: 2}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd3abc629bfa0b74295360d0389bd0b4
+      internalID: 1908908964
       vertices: []
       indices: 
       edges: []
@@ -176,9 +264,26 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Fill: 445112035
-      Inner Frame: 865452505
-      Outer Frame: 423715153
+      Border: -435937620
+      Center Fill: -943732033
+      Center Frame: 865452505
+      Center_Fill: -84414310
+      Center_Frame: 892160635
+      Hard_Mask: 1600816658
+      Inner_Fill: 983150716
+      Inner_Frame: -1871282607
+      Main Fill: -1712281573
+      Main Frame: 423715153
+      Mask_102: -2125389886
+      Mask_153: 990057995
+      Mask_204: -1935186565
+      Mask_51: 1258859821
+      Outer Fill: 445112035
+      Outer Frame: -1332929334
+      Outer_Fill: 876588080
+      Outer_Frame: -1821188650
+      Soft_Center: 381713563
+      Transparent_Background: 1908908964
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
