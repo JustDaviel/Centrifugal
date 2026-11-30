@@ -47,23 +47,24 @@ public class UIController : MonoBehaviour {
         sliderBar.SetSliderColor(backgroundColor);
         sliderBar.SetMainColor(fillColor);
         maxMenuWidth = menuArea.anchorMax.x;
-        int wideViewWidth = (int)((1 + maxMenuWidth) * Screen.width);
-        wideRender = new RenderTexture(wideViewWidth, Screen.height, 32, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        int width4k = 2160 * Screen.width / Screen.height;
+        int wideViewWidth = (int)(width4k * (1 + maxMenuWidth));
+        wideRender = new RenderTexture(wideViewWidth, 2160, 32, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         wideRender.name = "wide";
-        fadeRender = new RenderTexture(wideViewWidth, Screen.height, 32, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        fadeRender = new RenderTexture(wideViewWidth, 2160, 32, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         fadeRender.name = "fade";
-        standardRender = new RenderTexture(Screen.width, Screen.height, 32, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        standardRender = new RenderTexture(width4k, 2160, 32, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         standardRender.name = "standard";
         fadeInCamOutput.texture = fadeRender;
         fadeInCamOutput.rectTransform.sizeDelta = new Vector2(fadeRender.width, fadeRender.height);
         if (gameManager.viewingTitle) {
             titleCam.enabled = true;
-            playerCam.enabled = mapCam.enabled = false;
+            playerCam.enabled = false;
             activeCam = fadeInCam = titleCam;
             menuWidth = maxMenuWidth;
         } else {
             titleCam.enabled = false;
-            playerCam.enabled = mapCam.enabled = true;
+            playerCam.enabled = true;
             activeCam = fadeInCam = playerCam;
             menuWidth = 0;
         }
