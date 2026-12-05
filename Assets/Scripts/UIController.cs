@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -34,11 +35,14 @@ public class UIController : MonoBehaviour {
     // layout
     [SerializeField] private RectTransform viewArea;
     [SerializeField] private RectTransform menuArea;
+    [SerializeField] private Image HUDPanel;
     [SerializeField] private RectTransform map;
-    [SerializeField] private RectTransform pauseMenu;
-    [SerializeField] private RectTransform titleMenu;
     private float maxMenuWidth;     // as a percent of ui canvas width
     private float menuWidth;
+
+    public int currentPage {get; private set;}
+    private int previousPage;
+    [SerializeField] private RectTransform[] pages;
 
     void Awake() {
     }
@@ -57,17 +61,11 @@ public class UIController : MonoBehaviour {
         standardRender.name = "standard";
         fadeInCamOutput.texture = fadeRender;
         fadeInCamOutput.rectTransform.sizeDelta = new Vector2(fadeRender.width, fadeRender.height);
-        if (gameManager.viewingTitle) {
-            titleCam.enabled = true;
-            playerCam.enabled = false;
-            activeCam = fadeInCam = titleCam;
-            menuWidth = maxMenuWidth;
-        } else {
-            titleCam.enabled = false;
-            playerCam.enabled = true;
-            activeCam = fadeInCam = playerCam;
-            menuWidth = 0;
-        }
+        titleCam.enabled = true;
+        playerCam.enabled = false;
+        activeCam = fadeInCam = titleCam;
+        menuWidth = maxMenuWidth;
+        previousPage = currentPage = 0;
     }
 
     void Update() {
@@ -78,6 +76,11 @@ public class UIController : MonoBehaviour {
         UpdateRenderTargets();
         if (Time.timeScale > 0) {
             UpdateSliderBar(player.signedCompression);
+        }
+        if (titleCam == activeCam) {
+            HUDPanel.fillAmount = camFadeProgress;
+        } else {
+            HUDPanel.fillAmount = 1 - camFadeProgress;
         }
 
     }
@@ -109,9 +112,7 @@ public class UIController : MonoBehaviour {
         previousCompression = compression;
     }
 
-    public void viewTitle() => startCameraFade(titleCam);
-    public void viewPlayer() => startCameraFade(playerCam);
-    private void startCameraFade(Camera cam) {
+    private void StartCameraFade(Camera cam) {
         bool resetTimer = true;
         if (fadeInCam != activeCam) {
             if (cam == activeCam) {
@@ -146,28 +147,47 @@ public class UIController : MonoBehaviour {
     }
 
     private void UpdatePrimaryMenu() {
-        if (!gameManager.playing || menuWidth == 0) {
-            float menuSwapProgress = camFadeProgress;
-            if (fadeInCam == playerCam) {
-                menuSwapProgress = 1 - menuSwapProgress;
+        if (fadeInCam == activeCam) {
+            switch (currentPage) {
+                case 0:
+                    StartCameraFade(titleCam);
+                    break;
+                case 1:
+                    StartCameraFade(playerCam);
+                    break;
+                default:
+                    StartCameraFade(activeCam); // HUD shows on other menus if I don't do this?
+                    break;
             }
-            pauseMenu.anchorMin = new Vector2(menuSwapProgress, 0);
-            titleMenu.anchorMax = new Vector2(menuSwapProgress, 1);
+            for (int p = 0; p < pages.Length; p++) {
+                bool isActive = false;
+                if (p == currentPage) {
+                    isActive = true;
+                }
+                pages[p].gameObject.SetActive(isActive);
+            }
         }
     }
 
     private void UpdateRenderTargets() {
         if (fadeInCam != activeCam) {
             fadeInCamOutput.texture = fadeInCam.targetTexture = fadeRender;
-            // if (fadeRender != null && !fadeRender.IsCreated()) fadeRender.Create();
         }
         RenderTexture activeRender = (menuWidth > 0) ? wideRender : standardRender;
-        // if (activeRender != null && !activeRender.IsCreated()) activeRender.Create();
         activeCamOutput.texture = activeCam.targetTexture = activeRender;
         activeCamOutput.rectTransform.sizeDelta = new Vector2(activeRender.width, activeRender.height);
     }
 
     public void SetMenuWidth(float widthRatio) {
         menuWidth = Mathf.Clamp(widthRatio, 0, 1) * maxMenuWidth;
+    }
+
+    public void SetMenuPage(int page) {
+        if (page >= 0 && page < pages.Length){
+            previousPage = currentPage;
+            currentPage = page;
+        } else {
+            currentPage = previousPage;
+        }
     }
 }

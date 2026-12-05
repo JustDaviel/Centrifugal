@@ -1,14 +1,19 @@
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour {
-    [SerializeField] private Transform spawn;
+    [SerializeField] private GameManager gameManager;
     [SerializeField] private Transform head;
     [SerializeField] private Transform mapModel;
-    [SerializeField] private Transform cam;
+    [SerializeField] private CinemachineCamera cineCam;
+    private Quaternion spawnRelativeCamRotation = Quaternion.identity;
+    private Vector3 spawnRelativeCamPosition = Vector3.zero;
     [SerializeField] private Transform camTarget;
     [SerializeField] private Rigidbody body;
+    private Transform respawn;
+    private Transform spawn;
     private static float g = 9.80665f;
 
     // behavior
@@ -51,6 +56,7 @@ public class PlayerController : MonoBehaviour {
     public bool crouching => crouchTimer > 0;
     public bool jumping => jumpTimer > 0;
     public float signedCompression => Vector3.Dot(springPosition, head.up) / springLength;
+    private bool inputsEnabled = false;
     private MotionState latest = new MotionState();
     private MotionState referenceFrame = new MotionState();
     private MotionState relative = new MotionState();
@@ -87,26 +93,28 @@ public class PlayerController : MonoBehaviour {
     }
 
     void Start() {
-        spawn.DetachChildren();
-        RaycastHit hitInfo;
-        if (body.SweepTest(-spawn.up, out hitInfo) && hitInfo.rigidbody != null) {
-            spawn.parent = hitInfo.rigidbody.transform;
-            InheritSpawnVelocity();
+        Collider[] startingCollisions = Physics.OverlapSphere(body.position, bodyRadius, LayerMask.GetMask("Centrifuge"), QueryTriggerInteraction.Collide);
+        foreach (Collider col in startingCollisions) {
+            if (col.tag == "Respawn") {
+                spawn = respawn = col.transform;
+                spawnRelativeCamRotation = Quaternion.Inverse(spawn.rotation) * cineCam.transform.rotation;
+                spawnRelativeCamPosition = spawn.InverseTransformDirection(cineCam.transform.position);
+                InheritSpawnVelocity();
+                break;
+            }
         }
     }
 
     void Update() {
-        UpdateInputValues();
-        Vector3 radialPosition = Vector3.ProjectOnPlane(camTarget.position - referenceFrame.position, referenceFrame.angularVelocity);
-        if (radialPosition != Vector3.zero) {
-            camTarget.rotation = UpOrientedLookRotation(camTarget.forward, -radialPosition);
+        if (inputsEnabled) {
+            UpdateInputValues();
         }
-        mapModel.rotation = Quaternion.LookRotation(radialPosition, cam.forward);
+        UpdateCamTargets();
         Quaternion targetHeadRotation;
         if (airborne) {
-            targetHeadRotation = UpOrientedLookRotation(cam.forward, camTarget.up);
+            targetHeadRotation = UpOrientedLookRotation(cineCam.transform.forward, camTarget.up);
         } else {
-            targetHeadRotation = UpOrientedLookRotation(cam.forward, collisionNormal);
+            targetHeadRotation = UpOrientedLookRotation(cineCam.transform.forward, collisionNormal);
         }
         head.rotation = Quaternion.RotateTowards(lastHeadRotation, targetHeadRotation, headRotationSpeed * Time.deltaTime);
         lastHeadRotation = head.rotation;
@@ -225,20 +233,26 @@ public class PlayerController : MonoBehaviour {
         body.AddTorque(appliedTorque, ForceMode.Force);
     }
 
-    public void Respawn() {
-        body.rotation = lastHeadRotation = spawn.rotation;
-        body.position = spawn.position;
+    public void Respawn(bool useInitialSpawn) {
+        if (useInitialSpawn) {
+            respawn = spawn;
+        }
+        cineCam.ForceCameraPosition(respawn.position + spawnRelativeCamPosition, respawn.rotation * spawnRelativeCamRotation);
+        body.rotation = lastHeadRotation = respawn.rotation;
+        body.position = respawn.position;
+        jumpTimer = crouchTimer = 0;
         fixedSpringPosition = springPosition = Vector3.zero;
         fixedSpringVelocity = springVelocity = Vector3.zero;
-        jumpTimer = crouchTimer = 0;
-        accumulatedCollisionImpulses = Vector3.zero;
-        accumulatedContactPositions = Vector3.zero;
+        collisionForce = accumulatedCollisionImpulses = Vector3.zero;
+        accumulatedContactPositions = -head.up;
+        collisionNormal = head.up;
         collidingCentrifuges.Clear();
         InheritSpawnVelocity();
+        UpdateCamTargets();
     }
 
     private void InheritSpawnVelocity() {
-        CentrifugeController spawnCentrifuge = spawn.GetComponentInParent<CentrifugeController>();
+        CentrifugeController spawnCentrifuge = respawn.GetComponentInParent<CentrifugeController>();
         if (spawnCentrifuge != null) {
             collidingCentrifuges.Add(spawnCentrifuge);
             UpdateLatestState();
@@ -294,6 +308,14 @@ public class PlayerController : MonoBehaviour {
         apparentDrift = Vector3.ProjectOnPlane(apparentAcceleration, radialPosition) / g;
     }
 
+    private void UpdateCamTargets() {
+        Vector3 radialPosition = Vector3.ProjectOnPlane(camTarget.position - referenceFrame.position, referenceFrame.angularVelocity);
+        if (radialPosition != Vector3.zero) {
+            camTarget.rotation = UpOrientedLookRotation(camTarget.forward, -radialPosition);
+        }
+        mapModel.rotation = Quaternion.LookRotation(radialPosition, cineCam.transform.forward);
+    }
+
     // called from internal physics update (after fixed update)
     // this effectively causes a 1 update delay in collision tracking
     // https://docs.unity3d.com/6000.2/Documentation/Manual/execution-order.html
@@ -322,5 +344,17 @@ public class PlayerController : MonoBehaviour {
                 collidingCentrifuges.Add(collisionCentrifuge);
             }
         }
+    }
+
+    void OnTriggerEnter(Collider other) {
+        if (other.tag == "Respawn") {
+            respawn = other.transform;
+        } else if (other.tag == "Finish") {
+            gameManager.ViewSuccess();
+        }
+    }
+
+    public void EnableInputs(bool enabled) {
+        inputsEnabled = enabled;
     }
 }
